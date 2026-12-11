@@ -1,7 +1,7 @@
 /******************************************************************************************************/
 /***																								***/
-/***	ChickenGateSystem Rev.E		- im Code nachtragen											***/
-/***	Korrekturversion: V40		- im Code nachtragen											***/
+/***	ChickenGateSystem Rev.F		- im Code nachtragen											***/
+/***	Korrekturversion: V42		- im Code nachtragen											***/
 /***																								***/
 /***																								***/
 /***	Sleepmode fuer Energieeinsparung mit PWR_DOWN-Modus											***/
@@ -32,8 +32,7 @@
 /******************************************************************************************************/
 /***	DEKLARATIONEN	***/
 
-const byte INADaylight = A0;   					// Analogwert Messung "Tageslicht"			-> Integerwert 0..1023
-//const byte INADaylight = A3;   				// Analogwert Messung "Tageslicht"			-> Integerwert 0..1023
+const byte INADaylight = A3;					// Analogwert Messung "Tageslicht"			-> Integerwert 0..1023
 const byte INAMotfuse = A4;  					// Analogwert Messung "RM Motorsicherung"	-> Integerwert 0..1023
 const byte INABatterie = A5;  					// Analogwert Messung "Batteriespannung"	-> Integerwert 0..1023
 
@@ -50,8 +49,7 @@ const byte OUTMotZu = 10;   					// Motorbefehl "Tor ZU"						(bistabiles Relais
 const byte OUTLicht = 11;   					// Beleuchtung "Licht Stall" einschalten
 const byte OUTPowOn = 12;  						// "Torsensoren/partielle Motorspeisung" einschalten
 const byte OUTAlarm = 13;     					// Signal-LED "Alarm"
-//const byte OUTNextionOn = A0;					// Einschalten Nextion-HMI-Speisung - A0 als Digital-Output verwendet
-const byte OUTNextionOn = A2;					// Einschalten Nextion-HMI-Speisung - A2 als Digital-Output verwendet
+const byte OUTNextionOn = A0;					// Einschalten Nextion-HMI-Speisung - A0 als Digital-Output verwendet
 const byte OUTMeasureOn = A1;					// Einschalten "Messung Tageslicht" - A1 als Digital-Output verwendet
 
 const byte arrPINIn[] = {INSafety1, INSafety2, INTstTorAuf, INTstTorZu, INTstLicht, INTstMultiReset};// Array "arrPINIn" definieren und initialisieren
@@ -224,8 +222,8 @@ const char NEX_NAME_ACTSTATEMOTFUSE[] = "pSystem.vaMotfuse";			// Name der Hilfs
 const char NEX_NAME_ACTCYCLETIME[] = "pSystem.nb309";					// Objektname Anzeigefeld "Zykluszeit der CPU"
 const char NEX_NAME_ACTSTATEINPUT[] = "pInputs.vaInputs";				// Name der Hilfsvariable "Signalzustand der Inputs"
 
-const char REVISION_SCHEMA = 'E';										// Aktuelle Schema-Revision	(Buchstabe, manuell nachfuehren)
-const byte REVISION_CODE = 40;											// Aktuelle Code-Revision 	(Zahl 0-99, manuell nachfuehren)	
+const char REVISION_SCHEMA = 'F';										// Aktuelle Schema-Revision	(Buchstabe, manuell nachfuehren)
+const byte REVISION_CODE = 42;											// Aktuelle Code-Revision 	(Zahl 0-99, manuell nachfuehren)	
 
 enum NEX_PARSE_STATE {NEX_WAIT_CMD, NEX_COLLECT_PAYLOAD, NEX_WAIT_TERM, NEX_SKIP_UNKNOWN};		// Zustaende des laengenbasierten Nextion-Parsers
 byte currentPage = NEX_PAGE_MAIN;										// aktuell auf dem Nextion angezeigte Seite (per "sendme"/0x66 ermittelt)
@@ -310,7 +308,7 @@ void setup()	{
 	pinMode(OUTMeasureOn, OUTPUT);				// Speisung "Messung Tageslicht" einschalten
 	pinMode(OUTNextionOn, OUTPUT);				// Nextion-HMI-Speisung einschalten
 	ACSR |= (1<<ACD);							// Analogkomparator dauerhaft abschalten - wird in diesem Projekt nicht verwendet (AIN0/AIN1)
-	DIDR0 |= (1<<ADC0D) | (1<<ADC4D) | (1<<ADC5D);		// Digitale Eingangspuffer der genutzten Analogpins (A0/A4/A5) dauerhaft abschalten
+	DIDR0 |= (1<<ADC3D) | (1<<ADC4D) | (1<<ADC5D);		// Digitale Eingangspuffer der genutzten Analogpins (A3/A4/A5) dauerhaft abschalten
 	speicherRead();								// FC "Remanenter Speicher auslesen"
 }
 
